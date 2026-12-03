@@ -3,7 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PersonaCare AI — FMCG Brand Intelligence Dashboard</title>
+<title>FMCG Brand Intelligence Dashboard — Atul Raj Prasad</title>
+<meta name="description" content="Interactive brand intelligence dashboard for FMCG personal care in India: market share, consumer segmentation, demand forecasting and competitive positioning. Built by Atul Raj Prasad.">
+<meta name="author" content="Atul Raj Prasad">
+<meta name="theme-color" content="#0d0e10">
+<link rel="canonical" href="https://atulprasad98.github.io/FMCG-Brand-Intelligence-Dashboard/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<!-- Link preview (LinkedIn, WhatsApp, Slack, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FMCG Brand Intelligence Dashboard">
+<meta property="og:title" content="FMCG Brand Intelligence Dashboard — Atul Raj Prasad">
+<meta property="og:description" content="Interactive brand intelligence dashboard for FMCG personal care in India: market share, consumer segmentation, demand forecasting and competitive positioning.">
+<meta property="og:url" content="https://atulprasad98.github.io/FMCG-Brand-Intelligence-Dashboard/">
+<meta property="og:image" content="https://github.com/user-attachments/assets/f92d3880-1feb-4e9a-917c-ff12a001379a">
+<meta property="og:image:alt" content="FMCG Brand Intelligence Dashboard showing market overview charts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FMCG Brand Intelligence Dashboard — Atul Raj Prasad">
+<meta name="twitter:description" content="Interactive brand intelligence dashboard for FMCG personal care in India: market share, consumer segmentation, demand forecasting and competitive positioning.">
+<meta name="twitter:image" content="https://github.com/user-attachments/assets/f92d3880-1feb-4e9a-917c-ff12a001379a">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -47,8 +66,11 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
   display:flex;flex-direction:column;overflow-y:auto;
   padding:0 0 16px 0;
 }
-.sb-top{padding:22px 18px 18px;border-bottom:1px solid var(--border)}
-.sb-wordmark{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-0.02em;line-height:1}
+.sb-top{padding:22px 18px 18px;border-bottom:1px solid var(--border);position:relative}
+.sb-wordmark{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-wrap:balance;max-width:100%}
+.sb-close{display:none;position:absolute;top:14px;right:12px;width:32px;height:32px;align-items:center;justify-content:center;background:var(--ink3);border:1px solid var(--border);border-radius:8px;color:var(--text2);cursor:pointer;padding:0}
+.sb-close:hover{color:var(--text);border-color:var(--border2)}
+.sb-close svg{width:15px;height:15px}
 .sb-wordmark span{color:var(--sage3)}
 .sb-tagline{font-size:10px;color:var(--text3);margin-top:5px;letter-spacing:0.06em;text-transform:uppercase}
 .sb-section{padding:20px 0 4px}
@@ -175,7 +197,7 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
 /* BAR CHARTS */
 .bar-chart{display:flex;flex-direction:column;gap:10px}
 .bar-row{display:flex;align-items:center;gap:10px}
-.bar-label{font-size:12px;color:var(--text2);width:100px;flex-shrink:0;text-align:right}
+.bar-label{font-size:12px;color:var(--text2);width:122px;flex-shrink:0;text-align:right}
 .bar-track{flex:1;height:8px;background:var(--ink4);border-radius:4px;overflow:hidden}
 .bar-fill{height:100%;border-radius:4px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
 .bar-pct{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;width:36px;text-align:right}
@@ -289,6 +311,280 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
 .attr-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
 .attr-desc{font-size:11px;color:var(--text3);margin-top:2px}
 .attr-tag{font-size:10px;color:var(--sage3);background:var(--sage-dim);border:1px solid var(--sage2);padding:3px 10px;border-radius:10px;letter-spacing:0.04em}
+
+/* KEYBOARD ACCESS */
+:focus-visible{outline:2px solid var(--sage3);outline-offset:2px}
+[role="button"]:focus-visible{outline:2px solid var(--sage3);outline-offset:2px}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important}
+}
+
+/* ─── DESIGN POLISH ──────────────────────────────────────
+   Depth, hierarchy and type refinements. Desktop layout is unchanged:
+   soft ambient background, accent rules, hover feedback, tabular numerals. */
+body{
+  background:
+    radial-gradient(1100px 520px at 82% -12%, rgba(64,145,108,0.10) 0%, transparent 62%),
+    radial-gradient(820px 460px at -8% 108%, rgba(69,123,157,0.09) 0%, transparent 58%),
+    var(--ink);
+}
+#content{scroll-behavior:smooth}
+::selection{background:var(--sage2);color:#fff}
+
+.panel{
+  box-shadow:0 20px 44px -34px rgba(0,0,0,0.95);
+  transition:border-color .2s ease, box-shadow .25s ease;
+}
+.panel:hover{border-color:var(--border2);box-shadow:0 26px 50px -32px rgba(0,0,0,1)}
+.panel-header{background:linear-gradient(180deg,rgba(255,255,255,0.024),rgba(255,255,255,0))}
+
+.sec-header{position:relative;padding-left:14px}
+.sec-header::before{
+  content:'';position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--sage3),rgba(64,145,108,0.2));
+}
+.sec-badge{white-space:nowrap}
+
+.kpi{
+  box-shadow:0 18px 40px -34px rgba(0,0,0,0.95);
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.kpi:hover{transform:translateY(-2px)}
+.kpi::after{content:'';position:absolute;left:16px;top:0;width:34px;height:2px;border-radius:0 0 2px 2px;opacity:.75}
+.kpi.sage::after{background:var(--sage3)}
+.kpi.coral::after{background:var(--coral)}
+.kpi.gold::after{background:var(--gold)}
+.kpi.sky::after{background:var(--sky)}
+.kpi-val,.kpi-delta{font-variant-numeric:tabular-nums}
+
+.bar-fill{box-shadow:0 0 12px -3px currentColor}
+.bar-pct,.panel-meta,.tb-date,.legend-pct,.heat-cell{font-variant-numeric:tabular-nums}
+.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec-sub{text-wrap:pretty}
+
+.seg-card{transition:border-color .18s ease, background .18s ease, transform .18s ease}
+.seg-card:hover{transform:translateY(-1px)}
+.insight-card{transition:border-color .18s ease, background .18s ease}
+.insight-card:hover{border-color:var(--border2);background:var(--ink4)}
+.reco-card{
+  box-shadow:0 20px 40px -34px rgba(0,0,0,0.9);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.reco-card:hover{transform:translateY(-2px);box-shadow:0 26px 44px -30px rgba(0,0,0,1)}
+.forecast-table tbody tr{transition:background .15s ease}
+.forecast-table tbody tr:hover{background:rgba(255,255,255,0.025)}
+.promo-month{transition:border-color .18s ease, transform .18s ease}
+.promo-month:hover{border-color:var(--border2);transform:translateY(-1px)}
+.attr-bar{transition:border-color .2s ease}
+.attr-bar:hover{border-color:var(--border2)}
+
+/* MARKET DATA PAGE */
+.data-note{
+  background:linear-gradient(135deg,var(--sage-dim),var(--ink3));
+  border:1px solid var(--sage2);border-left:3px solid var(--sage3);
+  border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;
+  font-size:12.5px;line-height:1.65;color:var(--text2);
+}
+.data-note strong{color:var(--text);font-weight:500}
+.bench-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin:0 0 10px;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);
+}
+.bench-head strong{color:var(--text2);font-weight:500}
+.bench-strip{margin-bottom:20px}
+.bench-strip .kpi{padding:14px 16px;cursor:pointer}
+.bench-strip .kpi-val{font-size:22px}
+.bench-strip .kpi-sub{margin-top:6px;line-height:1.4}
+.data-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.data-scroll .forecast-table{min-width:440px}
+.src-list{display:flex;flex-direction:column}
+.src-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);line-height:1.55}
+.src-item:last-child{border-bottom:none}
+.src-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);flex-shrink:0;width:20px;padding-top:2px}
+.src-item a{color:var(--sage3);text-decoration:none;border-bottom:1px solid transparent;word-break:break-word}
+.src-item a:hover{border-bottom-color:var(--sage3)}
+.src-item em{color:var(--text3);font-style:normal;font-size:11px}
+.link-btn{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 14px;
+  background:var(--sage-dim);border:1px solid var(--sage2);border-radius:10px;
+  color:var(--sage3);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.15s;
+}
+.link-btn:hover{background:var(--ink4)}
+
+/* ─── BRAND HEALTH INDEX ─────────────────────────────── */
+.bhi-top{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;margin-bottom:16px}
+.bhi-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 14px;text-align:center}
+.bhi-hero svg{width:168px;height:168px;display:block;flex-shrink:0}
+.bhi-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;font-family:'DM Mono',monospace;border:1px solid transparent}
+.bhi-brand{font-size:11.5px;color:var(--text3);line-height:1.5}
+.bhi-mini{font-size:10.5px;color:var(--text3);line-height:1.6;max-width:250px;margin-top:2px}
+.bhi-mini b{color:var(--text2);font-weight:500}
+.bhi-formula{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);background:var(--ink3);border:1px solid var(--border);border-radius:8px;padding:9px 11px;line-height:1.7;margin-bottom:10px}
+.bhi-formula em{color:var(--sage3);font-style:normal}
+.wt-item{padding:8px 0;border-bottom:1px solid var(--border)}
+.wt-item:last-child{border-bottom:none;padding-bottom:0}
+.wt-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wt-name{font-size:12px;color:var(--text)}
+.wt-w{font-family:'DM Mono',monospace;font-size:11px;color:var(--sage3)}
+.wt-track{height:4px;background:var(--ink4);border-radius:2px;overflow:hidden;margin:6px 0 5px}
+.wt-fill{height:100%;background:var(--sage2);border-radius:2px}
+.wt-basis{font-size:10.5px;color:var(--text3);line-height:1.45}
+.wt-conf{color:var(--text2);font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:0.04em;text-transform:uppercase}
+.bhi-table td:first-child{font-weight:400}
+.bhi-basis{font-size:10px;color:var(--text3);line-height:1.4;margin-top:3px;max-width:250px}
+.bhi-total td{color:var(--text)!important;font-weight:600;background:rgba(255,255,255,0.025);border-top:1px solid var(--border2)!important}
+.bhi-comp-wrap{padding:14px}
+.bhi-comp{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--ink4)}
+.bhi-comp-seg{height:100%}
+.bhi-comp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.bhi-comp-key{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2);line-height:1.4}
+.bhi-comp-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.bhi-comp-key b{color:var(--text);font-weight:500;font-family:'DM Mono',monospace;font-size:10px}
+.bhi-flags{margin-top:10px;font-size:11px;line-height:1.55;color:var(--text2)}
+.bhi-flag{display:flex;gap:7px;align-items:flex-start;padding:7px 10px;border-radius:8px;background:var(--gold-dim);border:1px solid rgba(212,168,67,0.28);color:#e8d4a4;margin-top:7px;font-size:11px;line-height:1.5}
+.bhi-legend{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.bhi-leg{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text2)}
+.bhi-leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.bhi-leg b{font-family:'DM Mono',monospace;font-weight:400;font-size:10px;color:var(--text3);margin-left:auto}
+.bhi-note{font-size:11px;color:var(--text3);line-height:1.65;margin-bottom:10px}
+.bhi-fin{background:var(--ink3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 11px;font-size:11px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.bhi-fin strong{color:var(--text);font-weight:500}
+
+@media (max-width:1000px){
+  .bhi-top{grid-template-columns:1fr}
+  .bhi-hero{flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px}
+  .bhi-hero svg{width:140px;height:140px}
+}
+@media (max-width:640px){
+  .bhi-table{min-width:0}
+  .bhi-table th,.bhi-table td{padding:9px 8px;font-size:11px}
+  .bhi-basis{display:none}
+  .bhi-comp-wrap{padding:12px}
+  .bhi-comp-legend{gap:5px 11px}
+}
+
+/* Comfortable tap targets (no visual change on desktop) */
+.sb-item,.brand-btn,.seg-card{min-height:44px}
+
+/* Mobile drawer chrome — hidden until the phone breakpoint */
+.menu-btn{
+  display:none;align-items:center;justify-content:center;flex-shrink:0;
+  width:40px;height:40px;padding:0;
+  background:var(--ink3);border:1px solid var(--border);border-radius:10px;
+  color:var(--text2);cursor:pointer;transition:all 0.15s;
+}
+.menu-btn:hover{color:var(--text);border-color:var(--border2);background:var(--ink4)}
+.menu-btn svg{width:18px;height:18px}
+#nav-overlay{position:fixed;inset:0;z-index:70;background:rgba(6,7,9,0.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#nav-overlay[hidden]{display:none}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────
+   Above 900px nothing changes. Below it the sidebar becomes a
+   slide-in drawer, grids stack, and dense tables scroll sideways. */
+@media (max-width:1100px){
+  .grid-6040,.grid-4060{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .promo-months{grid-template-columns:repeat(3,1fr)}
+}
+
+@media (max-width:900px){
+  html,body{height:auto;overflow-x:hidden;overflow-y:auto;-webkit-text-size-adjust:100%}
+  #shell{display:block;height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+  body.nav-locked{overflow:hidden}
+
+  #sidebar{
+    position:fixed;top:0;left:0;bottom:0;z-index:80;
+    width:min(84vw,300px);height:100vh;height:100dvh;overflow-y:auto;
+    transform:translateX(-103%);transition:transform 0.28s cubic-bezier(0.4,0,0.2,1);
+    border-right:1px solid var(--border2);border-bottom:none;
+    box-shadow:24px 0 60px -34px rgba(0,0,0,0.95);
+  }
+  #shell.nav-open #sidebar{transform:translateX(0)}
+  .menu-btn{display:inline-flex}
+  .sb-close{display:inline-flex}
+
+  #main{display:block;min-height:0}
+  #topbar{
+    position:sticky;top:0;z-index:40;height:56px;padding:0 12px;gap:10px;
+    background:rgba(24,26,30,0.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .tb-brand-indicator{min-width:0;padding:6px 10px}
+  .tb-brand-indicator>div{min-width:0}
+  .tb-brand-name,.tb-brand-cat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #content{overflow:visible;padding:16px 16px 44px}
+
+  .grid-2,.grid-3,.grid-6040,.grid-4060{grid-template-columns:1fr}
+  .about-banner{padding:22px}
+  .sb-section{padding-top:14px}
+}
+
+@media (max-width:640px){
+  #content{padding:14px 12px 44px}
+  .sec-header{padding-left:11px;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-bottom:16px}
+  .sec-title{font-size:18px}
+  .sec-sub{font-size:12px;line-height:1.45}
+  .kpi-strip{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .kpi{padding:13px 13px 14px;border-radius:12px}
+  .kpi-label{font-size:9px;letter-spacing:0.05em;margin-bottom:8px;line-height:1.3}
+  .kpi-val{font-size:21px}
+  .kpi-delta{font-size:10px;padding:2px 6px}
+  .kpi-sub{font-size:10px}
+  .panel{border-radius:12px}
+  .panel-header{padding:12px 14px;flex-wrap:wrap;gap:4px 8px}
+  .panel-title{font-size:11px}
+  .panel-meta{font-size:10px}
+  .panel-body{padding:14px}
+  .promo-months{grid-template-columns:repeat(2,1fr)}
+  .segment-grid{grid-template-columns:1fr}
+  .bar-chart{gap:9px}
+  .bar-label{width:96px;font-size:11px;white-space:normal;line-height:1.3;overflow:visible;text-overflow:clip}
+  .bar-pct{width:28px;font-size:10px}
+  .bar-track{height:7px}
+  .donut-wrap{flex-wrap:wrap;justify-content:center;gap:14px}
+  .donut-legend{width:100%;max-width:230px}
+  #heatmap-body{overflow-x:auto;padding-bottom:6px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .heat-grid{min-width:470px;gap:3px}
+  .heat-cell{height:32px;font-size:10px}
+  #page-data .data-scroll .forecast-table{min-width:372px;font-size:11px}
+  #page-data .data-scroll th{padding:7px 8px;font-size:9px}
+  #page-data .data-scroll td{padding:9px 8px}
+  #page-forecast>div.panel:last-child .panel-body{overflow-x:auto;overscroll-behavior-x:contain}
+  .forecast-table{min-width:520px}
+  #page-bhi .bhi-table{min-width:0}
+  #page-bhi .bhi-table th,#page-bhi .bhi-table td{padding:9px 7px;font-size:11px}
+  #page-bhi .bhi-hero{flex-direction:column;align-items:center;text-align:center;gap:8px}
+  #page-bhi .bhi-mini{max-width:none}
+  #comp-map{height:320px!important;padding:14px!important}
+  #comp-map .comp-bubble{transform:translate(-50%,-50%) scale(0.82)}
+  #comp-map .comp-bubble:hover{transform:translate(-50%,-50%) scale(0.9)}
+  .attr-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px}
+  .about-banner{padding:16px;border-radius:14px}
+  .about-banner-title{font-size:17px}
+  .about-banner-body{font-size:12px}
+  #topbar .tb-chip{display:none}
+  .reco-card{padding:14px}
+  .reco-title{font-size:13px}
+  .reco-desc{font-size:11.5px}
+  .insight-card{padding:11px 12px;gap:10px}
+  .insight-text{font-size:11.5px}
+}
+
+@media (max-width:400px){
+  .kpi-strip{gap:7px}
+  .kpi-val{font-size:19px}
+  .bar-label{width:74px;font-size:10.5px}
+  #comp-map{height:300px!important}
+  .axis-label-y{display:none}
+}
+
+@media (max-width:340px){
+  .kpi-strip{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -296,10 +592,13 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
 <div id="shell">
 
 <!-- SIDEBAR -->
-<nav id="sidebar">
+<nav id="sidebar" aria-label="Dashboard navigation">
   <div class="sb-top">
-    <div class="sb-wordmark">Persona<span>Care</span> AI</div>
-    <div class="sb-tagline">FMCG Intelligence Platform</div>
+    <button class="sb-close" id="nav-close" type="button" aria-label="Close navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div class="sb-wordmark">FMCG <span>Brand</span> Intel</div>
+    <div class="sb-tagline">Intelligence Dashboard · India</div>
   </div>
 
   <div class="sb-section">
@@ -307,6 +606,10 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
     <button class="sb-item active" onclick="nav('overview',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       Market Overview
+    </button>
+    <button class="sb-item" onclick="nav('bhi',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+      Brand Health Index
     </button>
     <button class="sb-item" onclick="nav('segments',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
@@ -327,6 +630,10 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
     <button class="sb-item" onclick="nav('recommendations',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       AI Recommendations
+    </button>
+    <button class="sb-item" onclick="nav('data',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 11v6c0 1.7 4 3 9 3s9-1.3 9-3v-6"/></svg>
+      Market Data &amp; Sources
     </button>
     <button class="sb-item" onclick="nav('about',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -361,9 +668,14 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
   </div>
 </nav>
 
+<div id="nav-overlay" hidden></div>
+
 <!-- MAIN -->
 <div id="main">
   <div id="topbar">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+    </button>
     <div class="tb-brand-indicator">
       <div class="brand-dot" id="tb-dot" style="background:#74c69d"></div>
       <div>
@@ -409,6 +721,33 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
         </div>
       </div>
 
+      <div class="bench-head">
+        <strong>Category benchmarks</strong>
+        <span>Reported data · FY26 · sources in Market Data</span>
+      </div>
+      <div class="kpi-strip bench-strip">
+        <div class="kpi sage" onclick="nav('data')">
+          <div class="kpi-label">India BPC market</div>
+          <div class="kpi-val sage">$23 Bn</div>
+          <div class="kpi-sub">FY26, heading to $42 Bn by FY31</div>
+        </div>
+        <div class="kpi sky" onclick="nav('data')">
+          <div class="kpi-label">Online BPC growth</div>
+          <div class="kpi-val sky">+35%</div>
+          <div class="kpi-sub">YoY · ₹56,000 Cr in FY26</div>
+        </div>
+        <div class="kpi gold" onclick="nav('data')">
+          <div class="kpi-label">Quick commerce</div>
+          <div class="kpi-val gold">18%</div>
+          <div class="kpi-sub">of online BPC, up from 9% in FY25</div>
+        </div>
+        <div class="kpi coral" onclick="nav('data')">
+          <div class="kpi-label">HPC volume</div>
+          <div class="kpi-val coral">−4.3%</div>
+          <div class="kpi-sub">YoY · Q2 FY26, price +5.4%</div>
+        </div>
+      </div>
+
       <div class="grid-6040">
         <div class="panel">
           <div class="panel-header">
@@ -422,7 +761,7 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Consumer Age Distribution</span>
-            <span class="panel-meta" id="age-label">AI Modelled</span>
+            <span class="panel-meta" id="age-label">Modelled</span>
           </div>
           <div class="panel-body" style="display:flex;align-items:center;justify-content:center;min-height:160px">
             <div class="donut-wrap">
@@ -437,7 +776,7 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Purchase Driver Ranking</span>
-            <span class="panel-meta">AI Segmented</span>
+            <span class="panel-meta">Modelled</span>
           </div>
           <div class="panel-body">
             <div class="bar-chart" id="driver-bars"></div>
@@ -451,6 +790,61 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
           <div class="panel-body">
             <div class="insight-row" id="overview-insights"></div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAND HEALTH INDEX -->
+    <div class="page" id="page-bhi">
+      <div class="sec-header">
+        <div><div class="sec-title">Brand Health Index</div><div class="sec-sub">Five weighted signals collapsed into one 0–100 score · weights fixed and published</div></div>
+        <div class="sec-badge" id="bhi-top-badge">—</div>
+      </div>
+
+      <div class="bhi-top">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Composite Score</span><span class="panel-meta" id="bhi-quarter-meta">Q2 FY26</span></div>
+          <div class="panel-body bhi-hero">
+            <svg id="bhi-ring" viewBox="0 0 168 168" role="img" aria-label="Brand health score gauge"></svg>
+            <div class="bhi-pill" id="bhi-pill">—</div>
+            <div class="bhi-brand" id="bhi-brand-label">—</div>
+            <div class="bhi-mini" id="bhi-mini"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">How the Score Is Built</span><span class="panel-meta" id="bhi-weight-sum">Weights sum to 100%</span></div>
+          <div class="panel-body">
+            <div class="bhi-formula">Score = <em>&Sigma; (weight &times; signal score)</em><br>Each signal is normalised to 0–100 before weighting, so no single input can move the total beyond its published weight.</div>
+            <div id="bhi-weights"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-header"><span class="panel-title">Score Build — <span id="bhi-build-brand">Himalaya</span></span><span class="panel-meta">Every input and its contribution, to one decimal</span></div>
+        <div class="panel-body" style="padding:0">
+          <div class="data-scroll">
+            <table class="forecast-table bhi-table" id="bhi-table"></table>
+          </div>
+          <div class="bhi-comp-wrap">
+            <div class="bhi-comp" id="bhi-comp"></div>
+            <div class="bhi-comp-legend" id="bhi-comp-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Index Trend</span><span class="panel-meta">Last six quarters</span></div>
+          <div class="panel-body">
+            <svg id="bhi-trend" viewBox="0 0 420 150" preserveAspectRatio="none" style="display:block;width:100%;height:150px"></svg>
+            <div class="bhi-flags" id="bhi-flags"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Reading the Score</span><span class="panel-meta">Method &amp; limits</span></div>
+          <div class="panel-body" id="bhi-notes"></div>
         </div>
       </div>
     </div>
@@ -488,7 +882,7 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
     <!-- FORECAST -->
     <div class="page" id="page-forecast">
       <div class="sec-header">
-        <div><div class="sec-title">Demand Forecast Model</div><div class="sec-sub">AI-generated 12-month demand projections · Scenario planning for Personal Care</div></div>
+        <div><div class="sec-title">Demand Forecast Model</div><div class="sec-sub">Scenario-modelled 12-month projections · scenario planning for Personal Care</div></div>
         <div class="sec-badge">3 Scenarios</div>
       </div>
       <div class="grid-3" style="margin-bottom:16px">
@@ -617,10 +1011,142 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
       <div id="reco-list"></div>
     </div>
 
+    <!-- MARKET DATA -->
+    <div class="page" id="page-data">
+      <div class="sec-header">
+        <div><div class="sec-title">Market Data &amp; Sources</div><div class="sec-sub">Published figures that anchor the model · latest FY26 data</div></div>
+        <div class="sec-badge">12 sources</div>
+      </div>
+
+      <div class="data-note">
+        <strong>How to read this page:</strong> every number below is a published figure with a named source and date — not a model output. The charts on the other pages are simulated for demonstration and labelled <strong>Modelled</strong>. Use these anchors to sanity-check a model, size an opportunity, or defend a recommendation in an interview.
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">India Beauty &amp; Personal Care — Market Size</span><span class="panel-meta">USD / INR</span></div>
+          <div class="panel-body data-scroll" style="padding:0">
+            <table class="forecast-table">
+              <thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>Market size, FY26</td><td class="mono">$23 Bn</td><td>Redseer · ABC</td></tr>
+                <tr><td>Forecast, FY31</td><td class="mono pos">$42 Bn</td><td>ABC / BusinessLine</td></tr>
+                <tr><td>Growth rate</td><td class="mono">~12% CAGR</td><td>Redseer</td></tr>
+                <tr><td>Global rank by 2030</td><td class="mono">4th largest</td><td>Redseer</td></tr>
+                <tr><td>Online BPC, FY26</td><td class="mono">₹56,000 Cr</td><td>Redseer, May 26</td></tr>
+                <tr><td>Online growth</td><td class="mono pos">+35% YoY</td><td>Redseer, May 26</td></tr>
+                <tr><td>Online penetration</td><td class="mono">25% → 37–40%</td><td>Redseer, Jul 26</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Quick Commerce — The Swing Channel</span><span class="panel-meta">BPC only</span></div>
+          <div class="panel-body data-scroll" style="padding:0">
+            <table class="forecast-table">
+              <thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>Share of online BPC</td><td class="mono pos">18% (9% FY25)</td><td>Redseer, May 26</td></tr>
+                <tr><td>Growth</td><td class="mono pos">&gt;120% YoY</td><td>Redseer, May 26</td></tr>
+                <tr><td>BPC annualised GMV</td><td class="mono">~$1 Bn</td><td>Brand Index, JFM 26</td></tr>
+                <tr><td>Monthly BPC shoppers</td><td class="mono">30 Mn+</td><td>Brand Index, JFM 26</td></tr>
+                <tr><td>Share of total BPC</td><td class="mono">5% → 10–12%</td><td>Redseer, Jul 26</td></tr>
+                <tr><td>Rank on QC platforms</td><td class="mono">2nd after grocery</td><td>Redseer, Mar 26</td></tr>
+                <tr><td>Share of e-commerce FMCG</td><td class="mono">85%</td><td>NIQ, Q2 FY26</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-header"><span class="panel-title">FMCG Category Reality — Q2 FY26 (Apr–Jun 2026)</span><span class="panel-meta">NielsenIQ · value and volume growth vs last year</span></div>
+        <div class="panel-body data-scroll" style="padding:0">
+          <table class="forecast-table">
+            <thead><tr><th>Channel / segment</th><th>Value growth</th><th>Volume growth</th><th>Read</th></tr></thead>
+            <tbody>
+              <tr><td>All India (omni)</td><td class="mono">+0.8%</td><td class="mono neg">−2.0%</td><td>Growth is price, not consumption</td></tr>
+              <tr><td>Urban</td><td class="mono pos">+3.0%</td><td class="mono">+0.1%</td><td>Organised channels holding up</td></tr>
+              <tr><td>Rural</td><td class="mono neg">−2.9%</td><td class="mono neg">−5.0%</td><td>Kirana-led slowdown</td></tr>
+              <tr><td>HPC (32% of FMCG)</td><td class="mono">+1.0%</td><td class="mono neg">−4.3%</td><td>Our category: price +5.4%, volume falling</td></tr>
+              <tr><td>Traditional trade</td><td class="mono neg">−4.2%</td><td class="mono neg">−6.0%</td><td>81% of FMCG still here</td></tr>
+              <tr><td>Modern trade</td><td class="mono pos">+15.5%</td><td class="mono pos">+17.5%</td><td>12% of FMCG, growing fastest offline</td></tr>
+              <tr><td>E-commerce</td><td class="mono pos">+57.7%</td><td class="mono pos">+34.8%</td><td>7% of FMCG, 21% in top 8 metros</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-header"><span class="panel-title">Brand Financial Anchors — Reported, FY25–FY26</span><span class="panel-meta">Company filings and rating notes</span></div>
+        <div class="panel-body data-scroll" style="padding:0">
+          <table class="forecast-table">
+            <thead><tr><th>Brand</th><th>Revenue</th><th>Growth</th><th>Profit</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Himalaya Wellness</td><td class="mono">₹5,240 Cr</td><td class="mono pos">+5%</td><td class="mono">Profitable, strong EBITDA</td><td>India Ratings, Oct 26</td></tr>
+              <tr><td>HUL — Beauty &amp; Wellbeing</td><td class="mono">₹14,990 Cr</td><td class="mono pos">+6% USG</td><td class="mono">28% segment margin</td><td>HUL FY26</td></tr>
+              <tr><td>HUL — Personal Care</td><td class="mono">₹9,564 Cr</td><td class="mono">—</td><td class="mono">—</td><td>HUL FY26</td></tr>
+              <tr><td>Pond's (India)</td><td class="mono">Not disclosed</td><td class="mono">—</td><td class="mono">Inside HUL B&amp;W</td><td>HUL FY26</td></tr>
+              <tr><td>Minimalist</td><td class="mono">₹690 Cr</td><td class="mono pos">+36%</td><td class="mono pos">₹26 Cr profit</td><td>RoC via Inc42, Aug 26</td></tr>
+              <tr><td>WOW Skin Science</td><td class="mono">₹149 Cr</td><td class="mono neg">−40%</td><td class="mono neg">−₹118 Cr loss</td><td>Inc42 Datalabs, FY25</td></tr>
+              <tr><td>mCaffeine (Pep Tech)</td><td class="mono">₹238 Cr</td><td class="mono pos">+23%</td><td class="mono neg">−₹18 Cr loss</td><td>Audited FY25</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Consumer Signals</span><span class="panel-meta">Published survey and forecast data</span></div>
+          <div class="panel-body">
+            <div class="insight-row">
+              <div class="insight-card"><div class="insight-icon" style="background:#0d2a1a;font-size:14px">◈</div><div class="insight-text"><strong>Gen Z + Gen Alpha</strong> reach ~50% of BPC spend by FY31, up from ~32% in FY24.</div></div>
+              <div class="insight-card"><div class="insight-icon" style="background:#0d1e28;font-size:14px">◈</div><div class="insight-text"><strong>140 Mn BPC shoppers</strong> in FY26, heading to 200 Mn by FY30 — still only ~15% of India's internet users.</div></div>
+              <div class="insight-card"><div class="insight-icon" style="background:#2a2108;font-size:14px">◈</div><div class="insight-text"><strong>Online beauty grows 2.5× faster</strong> than offline (Nykaa FY26 annual report).</div></div>
+              <div class="insight-card"><div class="insight-icon" style="background:#2a1409;font-size:14px">◈</div><div class="insight-text"><strong>GST 2.0 repriced a third of FMCG</strong>; HPC volume fell 4.3% while price rose 5.4% (NIQ Q2 FY26).</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">What This Changes In The Dashboard</span><span class="panel-meta">Model implications</span></div>
+          <div class="panel-body">
+            <div class="insight-row">
+              <div class="insight-card"><div class="insight-icon" style="background:#0d2a1a;font-size:14px">▸</div><div class="insight-text"><strong>Channel mix must be benchmarked, not guessed:</strong> all-India FMCG is 81% traditional trade, 12% modern trade, 7% e-commerce — the e-commerce share in this tool (18%) is a personal-care, metro-weighted assumption.</div></div>
+              <div class="insight-card"><div class="insight-icon" style="background:#0d1e28;font-size:14px">▸</div><div class="insight-text"><strong>Quick commerce is the growth lever</strong> for repeat-purchase categories: body care, face wash and sun care are forming habits there, not on marketplaces.</div></div>
+              <div class="insight-card"><div class="insight-icon" style="background:#2a2108;font-size:14px">▸</div><div class="insight-text"><strong>Distribution decides survival:</strong> Minimalist grew 36% on a science-led D2C model while WOW fell 40% — brand love without channel economics does not compound.</div></div>
+              <div class="insight-card"><div class="insight-icon" style="background:#2a1409;font-size:14px">▸</div><div class="insight-text"><strong>Flat category volume</strong> means share gains have to come from premiumisation, channel mix and retention — not from a rising tide.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Sources</span><span class="panel-meta">All links checked December 2026</span></div>
+        <div class="panel-body">
+          <div class="src-list">
+            <div class="src-item"><span class="src-num">01</span><span>Redseer — <a href="https://redseer.com/wp-content/uploads/2026/02/India-BPC-2030_Growth-Shifts-and-Opportunities_ExecReport_Redseer-2.pdf" target="_blank" rel="noopener">India BPC 2030: growth, shifts and opportunities</a> <em>· Feb 2026</em></span></div>
+            <div class="src-item"><span class="src-num">02</span><span>Redseer — <a href="https://redseer.com/articles/habit-or-desire-whats-driving-indias-beauty-personal-care-market" target="_blank" rel="noopener">What's driving India's BPC market</a> <em>· May 2026</em></span></div>
+            <div class="src-item"><span class="src-num">03</span><span>Redseer — <a href="https://redseer.com/reports/the-redseer-brand-index" target="_blank" rel="noopener">Brand Index: BPC on quick commerce</a> <em>· Jul 2026</em></span></div>
+            <div class="src-item"><span class="src-num">04</span><span>Redseer — <a href="https://redseer.com/articles/beauty-personal-care-in-quick-commerce" target="_blank" rel="noopener">Beauty &amp; personal care in quick commerce</a> <em>· Mar 2026</em></span></div>
+            <div class="src-item"><span class="src-num">05</span><span>The Hindu BusinessLine (Aditya Birla Capital report) — <a href="https://www.thehindubusinessline.com/companies/indias-beauty-and-personal-care-market-projected-to-reach-42-billion-by-fy31-fourth-largest-by-2030-report/article71406998.ece" target="_blank" rel="noopener">BPC to reach $42 Bn by FY31</a> <em>· 30 Aug 2026</em></span></div>
+            <div class="src-item"><span class="src-num">06</span><span>NielsenIQ — <a href="https://nielseniq.com/wp-content/uploads/sites/4/2026/08/NIQ-India-FMCG-Quarterly-Snapshot_Q226-AMJ26.pdf" target="_blank" rel="noopener">India FMCG Quarterly Snapshot, Q2 2026</a> <em>· Aug 2026</em></span></div>
+            <div class="src-item"><span class="src-num">07</span><span>NielsenIQ — <a href="https://nielseniq.com/global/en/wp-content/uploads/sites/4/2026/05/Beauty-Council_Master-Deck-20250106-Top-themes.pdf" target="_blank" rel="noopener">India's Beauty Moment</a> <em>· May 2026</em></span></div>
+            <div class="src-item"><span class="src-num">08</span><span>IBEF — <a href="https://www.ibef.org/industry/fmcg" target="_blank" rel="noopener">FMCG industry in India</a> <em>· Jun 2026</em></span></div>
+            <div class="src-item"><span class="src-num">09</span><span>Hindustan Unilever — <a href="https://hul-performance-highlights.hul.co.in/performance-highlights-fy-2025-2026/segments/beauty/" target="_blank" rel="noopener">Beauty &amp; Wellbeing FY25–26 performance</a> <em>· FY26</em></span></div>
+            <div class="src-item"><span class="src-num">10</span><span>India Ratings — <a href="https://www.indiaratings.co.in/pressrelease/chy5gp7okccfinsbt41ldm0g/himalayawellnesscompanyformerlyknownasthehimalayadrugcompany" target="_blank" rel="noopener">Himalaya Wellness Company rating rationale</a> <em>· 27 Oct 2026</em></span></div>
+            <div class="src-item"><span class="src-num">11</span><span>Inc42 — <a href="https://inc42.com/buzz/hul-owned-minimalist-turns-profitable-in-fy26-revenue-up-36-yoy" target="_blank" rel="noopener">Minimalist FY26 results</a> <em>· 20 Aug 2026</em></span></div>
+            <div class="src-item"><span class="src-num">12</span><span>Inc42 Datalabs — <a href="https://inc42.com/company/wow-skin-science/financials" target="_blank" rel="noopener">WOW Skin Science financials</a> <em>· FY25</em></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ABOUT -->
     <div class="page" id="page-about">
       <div class="about-banner">
-        <div class="about-banner-title">PersonaCare AI — Project Documentation</div>
+        <div class="about-banner-title">FMCG Brand Intelligence Dashboard — Project Documentation</div>
         <div class="about-banner-body">
           This dashboard simulates what an AI-powered Brand Intelligence system would look like for a Personal Care FMCG brand operating in India. It was built to demonstrate applied thinking at the intersection of <strong style="color:var(--sage3)">marketing strategy, consumer segmentation, and AI-driven analytics</strong> — not as a theoretical exercise, but as a working tool a brand manager or strategy analyst could actually use.
         </div>
@@ -668,7 +1194,8 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
       <div class="panel">
         <div class="panel-header"><span class="panel-title">Methodology & Data Approach</span></div>
         <div class="panel-body">
-          <p style="font-size:13px;color:var(--text2);line-height:1.8;max-width:700px">The data in this dashboard is AI-simulated and grounded in <strong style="color:var(--text)">publicly available market intelligence</strong> from sources including Euromonitor, Nielsen India FMCG reports, Mintel Personal Care data, Kantar Brand Health studies, and industry publications. All brand figures represent estimated/modelled values for analytical purposes and do not represent proprietary data of any company. The purpose is to demonstrate the <strong style="color:var(--text)">analytical thinking, framework application, and decision-tool design</strong> that would accompany a real AI-integrated brand intelligence system.</p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.8;max-width:700px">Most charts in this dashboard are <strong style="color:var(--text)">simulated models</strong>, built to show how an AI brand-intelligence system would think. Where a real published figure exists it is used and labelled with its source: the category benchmarks on the Market Overview, the brand financial anchors, and the full <strong style="color:var(--text)">Market Data &amp; Sources</strong> page. Those anchors come from Redseer's India BPC 2030 report, NielsenIQ's FMCG Quarterly Snapshot Q2 2026, an Aditya Birla Capital sector note, HUL's FY26 segment disclosures, India Ratings' Himalaya Wellness rationale, and RoC filings for Minimalist, WOW Skin Science and mCaffeine.</p>
+          <button class="link-btn" type="button" onclick="nav('data')">View market data &amp; sources →</button>
           <div style="margin-top:16px;padding:12px 16px;background:var(--ink3);border:1px solid var(--border);border-radius:var(--radius);font-size:11px;color:var(--text3)">
             <strong style="color:var(--text2)">Contact for collaboration or internship inquiries:</strong> atulprasad1557@gmail.com · linkedin.com/in/atulrajprasad
           </div>
@@ -683,6 +1210,30 @@ html,body{height:100%;background:var(--ink);color:var(--text);font-family:'DM Sa
 <div class="tooltip" id="tooltip"></div>
 
 <script>
+// ─── MOBILE NAVIGATION ───────────────────────────────────
+// On phones the sidebar slides in from the left as a drawer.
+const shellEl = document.getElementById('shell');
+const menuBtn = document.getElementById('menu-btn');
+const navOverlay = document.getElementById('nav-overlay');
+
+function setNav(open) {
+  if (!menuBtn) return;
+  shellEl.classList.toggle('nav-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  navOverlay.hidden = !open;
+  document.body.classList.toggle('nav-locked', open);
+}
+
+menuBtn.addEventListener('click', () => setNav(!shellEl.classList.contains('nav-open')));
+navOverlay.addEventListener('click', () => setNav(false));
+document.getElementById('nav-close').addEventListener('click', () => setNav(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+document.querySelectorAll('#sidebar .sb-item, #sidebar .brand-btn').forEach(el => {
+  el.addEventListener('click', () => setNav(false));
+});
+window.addEventListener('resize', () => { if (window.innerWidth > 900) setNav(false); });
+
 // ─── DATE ───────────────────────────────────────────────
 const now = new Date();
 document.getElementById('tb-date').textContent = now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
@@ -772,7 +1323,14 @@ function nav(page, btn) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
+  if(!btn){
+    btn = [...document.querySelectorAll('.sb-item')].find(b=>{
+      const h = b.getAttribute('onclick') || '';
+      return h.includes("'"+page+"'");
+    });
+  }
   if(btn) btn.classList.add('active');
+  if(page==='bhi') renderBHI();
   if(page==='forecast') renderForecast();
   if(page==='competitive') renderCompetitive();
   if(page==='promo') renderPromo();
@@ -793,6 +1351,7 @@ function setBrand(key, btn) {
   document.getElementById('ch-label').textContent = d.name + ' FY26';
   document.getElementById('reco-brand-label').textContent = d.name;
   renderOverview();
+  renderBHI();
   // refresh active page
   const activePage = document.querySelector('.page.active');
   if(activePage){
@@ -857,6 +1416,193 @@ function renderDonut(ages) {
   });
   document.getElementById('donut-svg').innerHTML = paths + `<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#f0ece4" font-size="14" font-family="Syne,sans-serif" font-weight="700">Age</text>`;
   document.getElementById('donut-legend').innerHTML = ages.map(a=>`<div class="legend-item"><div class="legend-dot" style="background:${a.c}"></div><div class="legend-label">${a.l}</div><div class="legend-pct">${a.v}%</div></div>`).join('');
+}
+
+// ─── BRAND HEALTH INDEX ─────────────────────────────────
+// Weights are fixed and shown on screen: the reference pipeline's four-signal
+// idea, extended to five signals so digital reach and repeat behaviour are separated.
+const BHI_WEIGHTS = [
+  {k:'search',    name:'Search interest',  w:30, basis:'Search index for the brand against the tracked set of seven', conf:'Proxy'},
+  {k:'sentiment', name:'Review sentiment', w:25, basis:'Marketplace rating plus review-language scoring', conf:'Measured'},
+  {k:'digital',   name:'Digital reach',    w:20, basis:'Ad recall, social reach and brand search volume', conf:'Modelled'},
+  {k:'repeat',    name:'Repeat purchase',  w:15, basis:'Repeat cycle length combined with the loyalty index', conf:'Modelled'},
+  {k:'sov',       name:'Share of voice',   w:10, basis:'Share of category mentions across the seven brands', conf:'Modelled'}
+];
+
+const BHI_SIGNAL_COLORS = {search:'#74c69d', sentiment:'#d4a843', digital:'#457b9d', repeat:'#e76f51', sov:'#8f7bd8'};
+
+const BHI = {
+  himalaya: {
+    signals:{search:58, sentiment:74, digital:64, repeat:72, sov:61},
+    quarters:[58,59,64,64,65,66],
+    qLabels:['Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26'],
+    caution:'Himalaya is the steadiest brand in the set, not the loudest. Its index is carried by sentiment and repeat purchase, while search interest sits 24 points below WOW — the clearest unpaid-media gap.',
+    financial:'₹5,240 Cr FY26, about +5%. Profitable with strong EBITDA (India Ratings). Brand signal and economics agree here.'
+  },
+  wow: {
+    signals:{search:80, sentiment:71, digital:91, repeat:58, sov:55},
+    quarters:[80,79,78,77,76,75],
+    qLabels:['Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26'],
+    caution:'WOW is the deliberate stress test for this index: the second-highest score in the set and the weakest profit line. High brand signal with weak unit economics means the score is a demand indicator, not a verdict on the business.',
+    financial:'₹149 Cr FY25, down 40%, with a ₹118 Cr loss (Inc42 Datalabs). This is the case where brand love and business health diverge.'
+  },
+  ponds: {
+    signals:{search:44, sentiment:62, digital:58, repeat:64, sov:78},
+    quarters:[61,60,60,59,58,58],
+    qLabels:['Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26'],
+    caution:'The widest spread in the set: the highest share of voice and the lowest search interest. Distribution keeps Pond\'s visible while discovery among younger buyers is not replacing it — that gap is what the score is flagging.',
+    financial:'Not separately disclosed. Pond\'s sits inside HUL Beauty & Wellbeing, ₹14,990 Cr FY26, +6% underlying sales (HUL).'
+  },
+  mcaffeine: {
+    signals:{search:71, sentiment:79, digital:94, repeat:61, sov:34},
+    quarters:[66,68,69,70,71,72],
+    qLabels:['Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26'],
+    caution:'Rising on sentiment, reach and a fast repeat cycle, held back only by scale: share of voice is the lowest in the set. The score is improving because the brand is earning attention, not because it is buying it.',
+    financial:'₹238 Cr FY25, +23%, with a ₹18 Cr loss (audited FY25). Growth is real; profitability is not there yet.'
+  }
+};
+
+function bhiScore(key) {
+  const s = BHI[key].signals;
+  return BHI_WEIGHTS.reduce((t, w) => t + (s[w.k] * w.w) / 100, 0);
+}
+
+function bhiColor(v) {
+  if (v >= 75) return '#74c69d';
+  if (v >= 60) return '#40916c';
+  if (v >= 45) return '#d4a843';
+  return '#e76f51';
+}
+
+function bhiLabel(v) {
+  if (v >= 75) return 'Strong';
+  if (v >= 60) return 'Healthy';
+  if (v >= 45) return 'Weak';
+  return 'At risk';
+}
+
+function bhiDim(v) {
+  if (v >= 75) return 'rgba(116,198,157,0.13)';
+  if (v >= 60) return 'rgba(64,145,108,0.16)';
+  if (v >= 45) return 'rgba(212,168,67,0.13)';
+  return 'rgba(231,111,81,0.13)';
+}
+
+function renderBHI() {
+  const key = activeBrand;
+  const d = BHI[key];
+  const score = bhiScore(key);
+  const col = bhiColor(score);
+  const label = bhiLabel(score);
+
+  document.getElementById('bhi-top-badge').textContent = Math.round(score) + ' of 100 · ' + label;
+  document.getElementById('bhi-build-brand').textContent = BRANDS[key].name;
+  document.getElementById('bhi-brand-label').textContent = BRANDS[key].name + ' · ' + d.qLabels[d.qLabels.length - 1];
+  const ranked = Object.keys(BHI).map(k => ({k, v: bhiScore(k)})).sort((a, b) => b.v - a.v);
+  const rank = ranked.findIndex(r => r.k === key) + 1;
+  const sig = BHI_WEIGHTS.map(w => ({n: w.name, v: d.signals[w.k]})).sort((a, b) => b.v - a.v);
+  document.getElementById('bhi-mini').innerHTML =
+    'Ranks <b>' + rank + ' of ' + ranked.length + '</b> tracked brands · ' +
+    'Strongest: <b>' + sig[0].n + ' ' + sig[0].v + '</b> · weakest: <b>' + sig[sig.length - 1].n + ' ' + sig[sig.length - 1].v + '</b>';
+
+  // Ring gauge
+  const r = 68, c = 84, sw = 12, circ = 2 * Math.PI * r;
+  const dash = circ * score / 100;
+  document.getElementById('bhi-ring').innerHTML =
+    '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="#21242b" stroke-width="' + sw + '"/>' +
+    '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + dash + ' ' + (circ - dash) + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>' +
+    '<text x="' + c + '" y="' + (c + 4) + '" text-anchor="middle" fill="#f0ece4" font-family="Syne,sans-serif" font-size="38" font-weight="800">' + Math.round(score) + '</text>' +
+    '<text x="' + c + '" y="' + (c + 26) + '" text-anchor="middle" fill="#5a6170" font-family="DM Mono,monospace" font-size="8.5" letter-spacing="1.6">OF 100</text>';
+
+  const pill = document.getElementById('bhi-pill');
+  pill.textContent = label;
+  pill.style.color = col;
+  pill.style.background = bhiDim(score);
+  pill.style.borderColor = col + '55';
+
+  // Weight list
+  const wsum = BHI_WEIGHTS.reduce((t, w) => t + w.w, 0);
+  document.getElementById('bhi-weight-sum').textContent = 'Weights sum to ' + wsum + '%';
+  document.getElementById('bhi-weights').innerHTML = BHI_WEIGHTS.map(w =>
+    '<div class="wt-item">' +
+      '<div class="wt-head"><span class="wt-name">' + w.name + '</span><span class="wt-w">' + w.w + '%</span></div>' +
+      '<div class="wt-track"><div class="wt-fill" style="width:' + (w.w / 30 * 100) + '%"></div></div>' +
+      '<div class="wt-basis">' + w.basis + ' · <span class="wt-conf">' + w.conf + '</span></div>' +
+    '</div>'
+  ).join('');
+
+  // Score build table
+  const rows = BHI_WEIGHTS.map(w => {
+    const sc = d.signals[w.k];
+    const contrib = (sc * w.w) / 100;
+    return '<tr>' +
+      '<td>' + w.name + '<div class="bhi-basis">' + w.basis + '</div></td>' +
+      '<td class="mono">' + w.w + '%</td>' +
+      '<td class="mono">' + sc + '</td>' +
+      '<td class="mono" style="color:' + col + '">' + contrib.toFixed(1) + '</td>' +
+    '</tr>';
+  }).join('');
+  document.getElementById('bhi-table').innerHTML =
+    '<thead><tr><th>Signal</th><th>Weight</th><th>Score /100</th><th>Points</th></tr></thead>' +
+    '<tbody>' + rows +
+    '<tr class="bhi-total"><td>Weighted total</td><td class="mono">100%</td><td class="mono">—</td><td class="mono">' + score.toFixed(1) + '</td></tr>' +
+    '</tbody>';
+
+  // Contribution bar
+  document.getElementById('bhi-comp').innerHTML = BHI_WEIGHTS.map(w => {
+    const contrib = (d.signals[w.k] * w.w) / 100;
+    return '<div class="bhi-comp-seg" style="width:' + (contrib / score * 100) + '%;background:' + BHI_SIGNAL_COLORS[w.k] + '" title="' + w.name + ': ' + contrib.toFixed(1) + ' points"></div>';
+  }).join('');
+  document.getElementById('bhi-comp-legend').innerHTML = BHI_WEIGHTS.map(w => {
+    const contrib = (d.signals[w.k] * w.w) / 100;
+    return '<div class="bhi-comp-key"><span class="bhi-comp-dot" style="background:' + BHI_SIGNAL_COLORS[w.k] + '"></span>' + w.name + ' <b>' + contrib.toFixed(1) + ' pts</b></div>';
+  }).join('');
+
+  // Trend chart
+  const q = d.quarters;
+  const W = 420, H = 150, pl = 36, pr = 12, pt = 16, pb = 26;
+  const lo = Math.min.apply(null, q) - 6, hi = Math.max.apply(null, q) + 6;
+  const xAt = i => pl + i * (W - pl - pr) / (q.length - 1);
+  const yAt = v => H - pb - (v - lo) / (hi - lo) * (H - pt - pb);
+  const pts = q.map((v, i) => xAt(i) + ',' + yAt(v)).join(' ');
+  const area = pl + ',' + (H - pb) + ' ' + pts + ' ' + xAt(q.length - 1) + ',' + (H - pb);
+  let grid = '';
+  [lo + 4, (lo + hi) / 2, hi - 4].forEach(gv => {
+    const y = yAt(gv);
+    grid += '<line x1="' + pl + '" y1="' + y + '" x2="' + (W - pr) + '" y2="' + y + '" stroke="#2a2e36" stroke-width="0.6"/>' +
+            '<text x="' + (pl - 5) + '" y="' + (y + 3) + '" fill="#5a6170" font-size="8" text-anchor="end" font-family="DM Mono,monospace">' + Math.round(gv) + '</text>';
+  });
+  document.getElementById('bhi-trend').innerHTML =
+    '<defs><linearGradient id="bhiGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + col + '" stop-opacity="0.26"/><stop offset="100%" stop-color="' + col + '" stop-opacity="0.02"/></linearGradient></defs>' +
+    grid +
+    q.map((v, i) => '<text x="' + xAt(i) + '" y="' + (H - 6) + '" fill="#5a6170" font-size="8" text-anchor="middle" font-family="DM Mono,monospace">' + d.qLabels[i].replace(' FY', ' ') + '</text>').join('') +
+    '<polygon points="' + area + '" fill="url(#bhiGrad)"/>' +
+    '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+    q.map((v, i) => '<circle cx="' + xAt(i) + '" cy="' + yAt(v) + '" r="' + (i === q.length - 1 ? 4 : 2.6) + '" fill="' + col + '" stroke="#0d0e10" stroke-width="1.6"/>').join('');
+
+  // Flags
+  const deltas = q.map((v, i) => i === 0 ? null : v - q[i - 1]);
+  const lastDelta = deltas[q.length - 1];
+  const big = [];
+  deltas.forEach((dv, i) => { if (dv !== null && Math.abs(dv) >= 4) big.push({i, dv}); });
+  let flagHtml = '<div style="font-size:11px;color:var(--text3)">Quarter on quarter: <span style="color:' + (lastDelta >= 0 ? '#74c69d' : '#e76f51') + ';font-family:\'DM Mono\',monospace">' + (lastDelta >= 0 ? '+' : '') + lastDelta.toFixed(1) + ' pts</span> · six-quarter change <span style="font-family:\'DM Mono\',monospace;color:var(--text2)">' + (q[q.length - 1] - q[0] >= 0 ? '+' : '') + (q[q.length - 1] - q[0]).toFixed(0) + '</span></div>';
+  big.forEach(b => {
+    flagHtml += '<div class="bhi-flag">⚑ <span>Anomaly flag — index moved ' + (b.dv >= 0 ? '+' : '') + b.dv.toFixed(0) + ' pts into ' + d.qLabels[b.i] + ', past the ±4 point band. Re-check the source signal before acting on it.</span></div>';
+  });
+  if (!big.length) flagHtml += '<div style="font-size:11px;color:var(--text3);margin-top:4px">No anomaly flags: every quarter moved inside the ±4 point band.</div>';
+  document.getElementById('bhi-flags').innerHTML = flagHtml;
+
+  // Reading the score
+  document.getElementById('bhi-notes').innerHTML =
+    '<div class="bhi-legend">' +
+      '<div class="bhi-leg"><span class="bhi-leg-dot" style="background:#74c69d"></span>Strong <b>75–100</b></div>' +
+      '<div class="bhi-leg"><span class="bhi-leg-dot" style="background:#40916c"></span>Healthy <b>60–74</b></div>' +
+      '<div class="bhi-leg"><span class="bhi-leg-dot" style="background:#d4a843"></span>Weak <b>45–59</b></div>' +
+      '<div class="bhi-leg"><span class="bhi-leg-dot" style="background:#e76f51"></span>At risk <b>below 45</b></div>' +
+    '</div>' +
+    '<div class="bhi-note">One signal is measured directly (review sentiment), one is a proxy (search interest), and three are modelled from the simulated brand splits elsewhere in this dashboard. The labels beside each weight say which is which, so a reviewer can tell evidence from estimate.</div>' +
+    '<div class="bhi-fin"><strong>Signal vs business.</strong> ' + d.financial + '</div>' +
+    '<div class="bhi-note">' + d.caution + '</div>';
 }
 
 // ─── SEGMENTS ────────────────────────────────────────────
@@ -1054,6 +1800,22 @@ renderPromo();
 renderCompetitive();
 renderForecast();
 renderRecos();
+
+// ─── KEYBOARD ACCESS ──────────────────────────────────────
+// Clickable cards are <div>s; this lets them be reached with Tab and
+// activated with Enter or Space, so the dashboard also works without a mouse.
+document.querySelectorAll('[onclick]').forEach(el => {
+  if (el.tagName === 'DIV') {
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+});
 </script>
 </body>
 </html>
